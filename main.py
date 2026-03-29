@@ -22,7 +22,7 @@ def save_high_score(score):
 
 # 绘制文本
 def draw_text(surf, text, size, x, y):
-    font = pygame.font.Font(font_name, size)
+    font = pygame.font.SysFont('microsoftyahei', size)
     text_surface = font.render(text, True, WHITE)
     text_rect = text_surface.get_rect()
     text_rect.midtop = (x, y)
@@ -62,7 +62,7 @@ def draw_lives(surf, x, y, lives, img):
 def show_go_screen():
     screen.blit(background, (0, height))
     draw_text(screen, "决战长空", 64, WIDTH / 2, HEIGHT / 4)
-    draw_text(screen, "WASD 控制移动，空格 发射子弹", 22, WIDTH / 2, HEIGHT / 2)
+    draw_text(screen, "WASD或方向键控制移动，空格发射子弹", 22, WIDTH / 2, HEIGHT / 2)
     draw_text(screen, "按任意键开始", 18, WIDTH / 2, HEIGHT * 3 / 4)
     pygame.display.flip()
     waiting = True
@@ -137,19 +137,20 @@ while running:
     if game_over:
         show_go_screen()
         game_over = False
-        all_sprites = pygame.sprite.Group()
-        bullets = pygame.sprite.Group()
-        enemies_bullets = pygame.sprite.Group()
-        mobs = pygame.sprite.Group()
-        powerups = pygame.sprite.Group()
-        lavas = pygame.sprite.Group()
+        all_sprites.empty()
+        bullets.empty()
+        enemies_bullets.empty()
+        mobs.empty()
+        powerups.empty()
+        lavas.empty()
         player = Player()
         all_sprites.add(player)
-        for i in range(8):
+        for i in range(2):
             newmob()
-        for i in range(10):
+        for i in range(3):
             newlava()
         score = 0
+        last_difficulty_score = 0
         all_sprites.add(player)
 
     # 控制游戏速度
@@ -164,6 +165,13 @@ while running:
     height += 2
     if height >= -168:
         height = -936
+
+    if score - last_difficulty_score >= 500:
+        last_difficulty_score = score
+        if len(mobs) < 8:
+            newmob()
+        if len(lavas) < 10:
+            newlava()
 
     # 玩家子弹击中敌机
     hits = pygame.sprite.groupcollide(mobs, bullets, True, True)
@@ -252,7 +260,7 @@ while running:
     # 绘制界面
     all_sprites.draw(screen)
     draw_text(screen, "得分: " + str(score), 18, WIDTH / 2, 10)
-    draw_text(screen, "最高分: " + str(high_score), 18, WIDTH - 80, 10)
+    draw_text(screen, "最高分: " + str(high_score), 18, WIDTH / 2, 35)
     draw_shield_bar(screen, 5, 5, player.shield)
     draw_lives(screen, WIDTH - 150, 5, player.lives, player_mini_img)
     
