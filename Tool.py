@@ -36,8 +36,17 @@ screen = pygame.display.set_mode((WIDTH,HEIGHT))
 pygame.display.set_caption('决战长空')
 clock = pygame.time.Clock()
 
-#定义文本字体
-font_name = pygame.font.match_font('微软雅黑')
+#定义文本字体 - 使用支持中文的字体
+# 尝试使用系统中文字体，如果找不到则使用pygame默认字体
+font_name = pygame.font.match_font('simhei')  # 黑体
+if font_name is None:
+    font_name = pygame.font.match_font('simsun')  # 宋体
+if font_name is None:
+    font_name = pygame.font.match_font('microsoftyahei')  # 微软雅黑
+if font_name is None:
+    font_name = pygame.font.match_font('arial')
+if font_name is None:
+    font_name = pygame.font.get_default_font()
 
 # TODO: 加载图片
 
@@ -56,6 +65,7 @@ player_mini_img.set_colorkey(BLACK)
 
 #加载玩家炮弹、导弹图片
 bullet_img = pygame.image.load(path.join(img_dir,'bullet.png')).convert()
+bullet_img.set_colorkey(BLACK)
 missile_img = pygame.image.load(path.join(img_dir,'missile.png')).convert_alpha()
 
 #加载敌机炮弹图片

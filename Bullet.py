@@ -3,8 +3,7 @@ class Bullet(pygame.sprite.Sprite):
     '''创建玩家炮弹类'''
     def __init__(self, x, y):
         pygame.sprite.Sprite.__init__(self)
-        self.image = bullet_img
-        self.image.set_colorkey(BLACK)
+        self.image = bullet_img.copy()
         self.rect = self.image.get_rect()
         self.rect.bottom = y
         self.rect.centerx = x
