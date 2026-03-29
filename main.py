@@ -145,9 +145,10 @@ while running:
         lavas = pygame.sprite.Group()
         player = Player()
         all_sprites.add(player)
-        for i in range(8):
+        # 初始敌机和障碍物数量较少
+        for i in range(3):
             newmob()
-        for i in range(10):
+        for i in range(4):
             newlava()
         score = 0
         all_sprites.add(player)
@@ -241,6 +242,18 @@ while running:
         if hit.type == 'gun':
             player.powerup()
 
+    # 根据得分动态调整难度 - 逐渐增加敌机和障碍物数量
+    target_mobs = min(3 + int(score / 200), 12)  # 敌机数量从3开始，每200分增加1个，最多12个
+    target_lavas = min(4 + int(score / 250), 15)  # 障碍物数量从4开始，每250分增加1个，最多15个
+    
+    # 动态生成敌机
+    while len(mobs) < target_mobs:
+        newmob()
+    
+    # 动态生成障碍物
+    while len(lavas) < target_lavas:
+        newlava()
+
     # 玩家生命结束
     if player.lives <= 0 and death_explosion.alive():
         if score > high_score:
@@ -252,9 +265,9 @@ while running:
     # 绘制界面
     all_sprites.draw(screen)
     draw_text(screen, "得分: " + str(score), 18, WIDTH / 2, 10)
-    draw_text(screen, "最高分: " + str(high_score), 18, WIDTH - 80, 10)
+    draw_text(screen, "最高分: " + str(high_score), 16, WIDTH - 60, 30)
     draw_shield_bar(screen, 5, 5, player.shield)
-    draw_lives(screen, WIDTH - 150, 5, player.lives, player_mini_img)
+    draw_lives(screen, WIDTH - 200, 5, player.lives, player_mini_img)
     
     pygame.display.flip()
 
