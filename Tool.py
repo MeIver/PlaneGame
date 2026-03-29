@@ -36,8 +36,12 @@ screen = pygame.display.set_mode((WIDTH,HEIGHT))
 pygame.display.set_caption('决战长空')
 clock = pygame.time.Clock()
 
-#定义文本字体
-font_name = pygame.font.match_font('微软雅黑')
+#定义文本字体 - 使用系统支持的字体避免乱码
+font_name = pygame.font.match_font('simsun')  # 使用宋体
+if not font_name:
+    font_name = pygame.font.match_font('arial')  # 备用字体
+if not font_name:
+    font_name = pygame.font.get_default_font()  # 默认字体
 
 # TODO: 加载图片
 
