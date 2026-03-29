@@ -37,7 +37,7 @@ pygame.display.set_caption('决战长空')
 clock = pygame.time.Clock()
 
 #定义文本字体
-font_name = pygame.font.match_font('微软雅黑')
+font_name = pygame.font.SysFont('microsoftyahei', 20)
 
 # TODO: 加载图片
 

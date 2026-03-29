@@ -40,18 +40,16 @@ class Player(pygame.sprite.Sprite):
             self.rect.bottom = HEIGHT-30
         self.speedx = 0
         self.speedy = 0
-        #方向控制：A控制左、D控制右、W控制上、S控制下
         keystate = pygame.key.get_pressed()
-        if keystate[K_a]:
+        if keystate[K_a] or keystate[K_LEFT]:
             self.speedx = -5
-        if keystate[K_d]:
+        if keystate[K_d] or keystate[K_RIGHT]:
             self.speedx = 5
-        if keystate[K_w]:
+        if keystate[K_w] or keystate[K_UP]:
             self.speedy = -5
-        if keystate[K_s]:
+        if keystate[K_s] or keystate[K_DOWN]:
             self.speedy = 5
-        #发射控制：空格
-        if keystate[pygame.K_SPACE]:
+        if keystate[K_SPACE]:
             self.shoot()
         #设置玩家移动边界
         if self.rect.right > WIDTH:
